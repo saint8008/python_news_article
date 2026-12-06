@@ -33,20 +33,49 @@ def calculate_average_word_length(text: str) -> float:
     total_letters = sum(len(w.replace("'", "")) for w in words)
     return total_letters / len(words)
 
-def count_paragraphs(text: str) -> int:
-    """Return the number of paragraphs in `text`, separated by empty lines. Empty text returns 1."""
-    text = text.strip()
-    if not text:
-        return 1
-    return len(re.split(r"\n\s*\n", text))
+def count_paragraphs(text):
+    lines = text.split("\n")
+    count = 0
+    in_paragraph = False
+    i = 0
 
-def count_sentences(text: str) -> int:
-    """Return the number of sentences in `text`, based on . ! ? punctuation. Empty text returns 1."""
-    text = text.strip()
-    if not text:
+    # While loop: go through the text line by line
+    while i < len(lines):
+        # Conditional: a non-empty line is part of a paragraph
+        if lines[i].strip() != "":
+            if not in_paragraph:
+                count += 1
+                in_paragraph = True
+        else:
+            in_paragraph = False
+        i += 1
+
+    # Conditional: empty text returns 1
+    if count == 0:
         return 1
-    sentences = re.split(r"(?<=[.!?])\s+", text)
-    return len(sentences)
+    return count
+
+def count_sentences(text):
+    # Conditional: empty text returns 1
+    if not text.strip():
+        return 1
+
+    count = 0
+    in_end_mark = False
+
+    # For loop: count each group of . ! ? as one sentence ending
+    for ch in text:
+        if ch in ".!?":
+            if not in_end_mark:
+                count += 1
+                in_end_mark = True
+        else:
+            in_end_mark = False
+
+    if text.strip()[-1] not in ".!?":
+        count += 1
+
+    return count
 
 if __name__ == "__main__":
     try:
