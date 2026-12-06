@@ -33,8 +33,12 @@ def calculate_average_word_length(text: str):
     total_letters = sum(len(w.replace("'", "")) for w in words)
     return total_letters / len(words)
 
-def count_paragraphs(str):
-    pass
+def count_paragraphs(text: str):
+    """Return the number of paragraphs in `text`, separated by empty lines. Empty text returns 1."""
+    text = text.strip()
+    if not text:
+        return 1
+    return len(re.split(r"\n\s*\n", text))
 
 def count_sentences(str):
     pass
