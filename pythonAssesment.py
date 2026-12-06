@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import re
 from pathlib import Path
+from collections import Counter
 
 def read_article(filename: str = "article.txt") -> str:
     path = Path(__file__).resolve().parent / filename
@@ -13,8 +14,14 @@ def count_specific_word(text: str, target_word: str) -> int:
     pattern = rf"(?<!\w){re.escape(word)}(?!\w)"
     return len(re.findall(pattern, text, flags=re.IGNORECASE))
 
-def identify_most_common_word(str):
-    pass
+def identify_most_common_word(text: str):
+    """Return the most common word in `text` (case-insensitive), or None if there are no words."""
+    if not text:
+        return None
+    words = re.findall(r"\w+(?:'\w+)?", text.lower())
+    if not words:
+        return None
+    return Counter(words).most_common(1)[0][0]
 
 def calculate_average_word_length(str):
     pass
