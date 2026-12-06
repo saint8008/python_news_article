@@ -23,7 +23,7 @@ def identify_most_common_word(text: str):
         return None
     return Counter(words).most_common(1)[0][0]
 
-def calculate_average_word_length(text: str):
+def calculate_average_word_length(text: str) -> float:
     """Return the average word length in `text`, ignoring punctuation. Empty text returns 0."""
     if not text:
         return 0.0
@@ -33,15 +33,20 @@ def calculate_average_word_length(text: str):
     total_letters = sum(len(w.replace("'", "")) for w in words)
     return total_letters / len(words)
 
-def count_paragraphs(text: str):
+def count_paragraphs(text: str) -> int:
     """Return the number of paragraphs in `text`, separated by empty lines. Empty text returns 1."""
     text = text.strip()
     if not text:
         return 1
     return len(re.split(r"\n\s*\n", text))
 
-def count_sentences(str):
-    pass
+def count_sentences(text: str) -> int:
+    """Return the number of sentences in `text`, based on . ! ? punctuation. Empty text returns 1."""
+    text = text.strip()
+    if not text:
+        return 1
+    sentences = re.split(r"(?<=[.!?])\s+", text)
+    return len(sentences)
 
 if __name__ == "__main__":
     try:
