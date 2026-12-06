@@ -8,11 +8,30 @@ def read_article(filename: str = "article.txt") -> str:
     return path.read_text(encoding="utf-8")
 
 def count_specific_word(word: str, text: str) -> int:
-    word = word.strip()
-    if not text or not word:
+    # Conditional: empty text or empty word means no matches
+    if not text or not word.strip():
         return 0
-    pattern = rf"(?<!\w){re.escape(word)}(?!\w)"
-    return len(re.findall(pattern, text, flags=re.IGNORECASE))
+
+    # Make everything lowercase so "Economy" and "economy" match
+    text = text.lower()
+    word = word.lower().strip()
+
+    # For loop: replace punctuation with spaces so "economy," still matches
+    for char in ".,!?;:\"()":
+        text = text.replace(char, " ")
+
+    words = text.split()
+
+    # While loop: go through the words one by one
+    count = 0
+    i = 0
+    while i < len(words):
+        # Conditional: add 1 when the word matches
+        if words[i] == word:
+            count += 1
+        i += 1
+
+    return count
 
 def identify_most_common_word(text: str):
     """Return the most common word in `text` (case-insensitive), or None if there are no words."""
