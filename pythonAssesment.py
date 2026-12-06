@@ -23,8 +23,15 @@ def identify_most_common_word(text: str):
         return None
     return Counter(words).most_common(1)[0][0]
 
-def calculate_average_word_length(str):
-    pass
+def calculate_average_word_length(text: str):
+    """Return the average word length in `text`, ignoring punctuation. Empty text returns 0."""
+    if not text:
+        return 0.0
+    words = re.findall(r"\w+(?:'\w+)?", text)
+    if not words:
+        return 0.0
+    total_letters = sum(len(w.replace("'", "")) for w in words)
+    return total_letters / len(words)
 
 def count_paragraphs(str):
     pass
