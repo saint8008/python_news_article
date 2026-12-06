@@ -7,7 +7,7 @@ def read_article(filename: str = "article.txt") -> str:
     path = Path(__file__).resolve().parent / filename
     return path.read_text(encoding="utf-8")
 
-def count_specific_word(text: str, target_word: str) -> int:
+def count_specific_word(word: str, text: str) -> int:
     word = word.strip()
     if not text or not word:
         return 0
